@@ -167,9 +167,6 @@ class CustomAppActivity : ComponentActivity() {
   @Composable
   private fun CustomInstallerAppBar() {
     TopAppBar(
-      // copybara:strip_begin
-      // TODO: b/268157733 - Support navigation back to MainActivity.
-      // copybara:strip_end
       colors =
         TopAppBarDefaults.topAppBarColors(
           containerColor = MaterialTheme.colorScheme.primaryContainer,
