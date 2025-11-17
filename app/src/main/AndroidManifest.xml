@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Copyright 2020 Google LLC
+<!-- Copyright 2022 Google LLC
 
      Licensed under the Apache License, Version 2.0 (the "License");
      you may not use this file except in compliance with the License.
@@ -15,6 +15,8 @@
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.amapi.extensibility.demo" >
+
+    <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES"/>
 
     <queries>
         <package android:name="com.google.android.apps.work.clouddpc" />
@@ -33,14 +35,21 @@
             android:exported="true" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
+        <activity android:name=".customapp.CustomAppActivity"
+            android:exported="true" />
+
+            <activity android:name=".requestdeviceinfo.RequestDeviceInfoActivity"
+            android:exported="true" />
+
         <service
           android:name=".notification.NotificationReceiverService"
-          android:exported="true" />
+          android:exported="true" >
+<meta-data   android:name="com.google.android.managementapi.notification.NotificationReceiverService.SERVICE_COMMAND_STATUS" android:value="" />
+          </service>
 
     <activity
         android:name="com.google.android.gms.oss.licenses.OssLicensesMenuActivity"
@@ -50,6 +59,14 @@
         android:name="com.google.android.gms.oss.licenses.OssLicensesActivity"
         android:exported="false"/>
 
+        <provider
+            android:name="com.google.android.managementapi.customapp.provider.CustomAppProvider"
+            android:authorities="${applicationId}.AmapiCustomAppProvider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_provider_paths" />
+        </provider>
     </application>
-
 </manifest>
